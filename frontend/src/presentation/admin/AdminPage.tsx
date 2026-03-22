@@ -47,9 +47,10 @@ const defaultPipelineDragState = {
 
 interface AdminPageProps {
   activeModule: AppModule
+  isWorkspaceMode?: boolean
 }
 
-export function AdminPage({ activeModule }: AdminPageProps) {
+export function AdminPage({ activeModule, isWorkspaceMode = false }: AdminPageProps) {
   const [mappings, setMappings] = useState<MappingModel[]>([])
   const [workflows, setWorkflows] = useState<WorkflowModel[]>([])
   const [sessions, setSessions] = useState<SessionModel[]>([])
@@ -340,7 +341,10 @@ export function AdminPage({ activeModule }: AdminPageProps) {
   const onOpenRepositoryWorkspace = async (repositoryId: string) => {
     setOpeningRepositoryId(repositoryId)
     try {
-      await applyRepositoryContext(repositoryId)
+      const success = await applyRepositoryContext(repositoryId)
+      if (success) {
+        window.open(`/?workspace=true`, "_blank")
+      }
     } catch (error) {
       setRepositoryConnected(false)
       setRepositoryMessage(String(error))
@@ -455,104 +459,13 @@ export function AdminPage({ activeModule }: AdminPageProps) {
   return (
     <main className="admin-shell">
       <section className="admin-grid">
-        {activeModule === "repository" ? (
+        {activeModule === "repository" && !isWorkspaceMode ? (
           <article className="admin-card">
-            <h2>Repository Service</h2>
-            <p>Configure repository services, inspect details, and open a repository workspace.</p>
-            <form className="admin-form repository-form" onSubmit={onConnectRepository}>
-              <label>
-                Provider
-                <select
-                  value={provider}
-                  onChange={(event) => {
-                    setProvider(event.target.value as DatabaseProvider)
-                    setRepositoryConnected(null)
-                  }}
-                >
-                  <option value="postgres">PostgreSQL</option>
-                  <option value="sqlite">SQLite</option>
-                </select>
-              </label>
-
-              {provider === "postgres" ? (
-                <>
-                  <label>
-                    Host
-                    <input
-                      value={postgres.host}
-                      onChange={(event) => {
-                        setPostgres({ ...postgres, host: event.target.value })
-                        setRepositoryConnected(null)
-                      }}
-                    />
-                  </label>
-                  <label>
-                    Port
-                    <input
-                      type="number"
-                      value={postgres.port}
-                      onChange={(event) => {
-                        setPostgres({ ...postgres, port: Number(event.target.value) })
-                        setRepositoryConnected(null)
-                      }}
-                    />
-                  </label>
-                  <label>
-                    Database
-                    <input
-                      value={postgres.database}
-                      onChange={(event) => {
-                        setPostgres({ ...postgres, database: event.target.value })
-                        setRepositoryConnected(null)
-                      }}
-                    />
-                  </label>
-                  <label>
-                    User
-                    <input
-                      value={postgres.user}
-                      onChange={(event) => {
-                        setPostgres({ ...postgres, user: event.target.value })
-                        setRepositoryConnected(null)
-                      }}
-                    />
-                  </label>
-                  <label>
-                    Password
-                    <input
-                      type="password"
-                      value={postgres.password}
-                      onChange={(event) => {
-                        setPostgres({ ...postgres, password: event.target.value })
-                        setRepositoryConnected(null)
-                      }}
-                    />
-                  </label>
-                </>
-              ) : (
-                <label>
-                  SQLite File Path
-                  <input
-                    value={sqlite.filePath}
-                    onChange={(event) => {
-                      setSqlite({ filePath: event.target.value })
-                      setRepositoryConnected(null)
-                    }}
-                  />
-                </label>
-              )}
-              <button disabled={isConnectingRepository} type="submit">
-                {isConnectingRepository ? "Connecting..." : "Connect Repository"}
-              </button>
-            </form>
-            {repositoryConnected !== null ? (
-              <p className={repositoryConnected ? "status-success" : "status-error"}>
-                {repositoryMessage}
-              </p>
-            ) : null}
-            <div className="repository-services">
+            <h2>Select Repository Workspace</h2>
+            <p>Select an existing repository to open your ETL workspace.</p>
+            <div className="repository-services" style={{ marginTop: '1rem' }}>
               <div className="repository-services-header">
-                <h3>Existing Services</h3>
+                <h3>Available Workspaces</h3>
                 <button
                   type="button"
                   className="secondary-action"
@@ -565,78 +478,44 @@ export function AdminPage({ activeModule }: AdminPageProps) {
               {repositoryServices.length === 0 ? (
                 <p className="repository-empty">
                   {isLoadingRepositoryServices
-                    ? "Loading services..."
-                    : "No repository services registered yet."}
+                    ? "Loading workspaces..."
+                    : "No repository workspaces found."}
                 </p>
               ) : (
-                <div className="repository-service-list">
-                  {repositoryServices.map((service) => (
-                    <article className="repository-service-item" key={service.id}>
-                      <div className="repository-service-top">
-                        <div>
-                          <strong>{service.name}</strong>
-                          <p>{service.provider === "postgres" ? "PostgreSQL" : "SQLite"}</p>
-                        </div>
-                        <span
-                          className={
-                            service.id === activeRepositoryId
-                              ? "repository-tag-active"
-                              : "repository-tag"
-                          }
-                        >
-                          {service.id === activeRepositoryId ? "Active" : "Available"}
-                        </span>
-                      </div>
-                      <dl className="repository-details">
-                        <div>
-                          <dt>Repository ID</dt>
-                          <dd>{service.id}</dd>
-                        </div>
-                        <div>
-                          <dt>Updated</dt>
-                          <dd>{new Date(service.updatedAt).toLocaleString()}</dd>
-                        </div>
-                        {service.provider === "postgres" && service.postgres ? (
-                          <>
-                            <div>
-                              <dt>Host</dt>
-                              <dd>{service.postgres.host}</dd>
-                            </div>
-                            <div>
-                              <dt>Port</dt>
-                              <dd>{service.postgres.port}</dd>
-                            </div>
-                            <div>
-                              <dt>Database</dt>
-                              <dd>{service.postgres.database}</dd>
-                            </div>
-                            <div>
-                              <dt>User</dt>
-                              <dd>{service.postgres.user}</dd>
-                            </div>
-                          </>
-                        ) : null}
-                        {service.provider === "sqlite" && service.sqlite ? (
-                          <div>
-                            <dt>File Path</dt>
-                            <dd>{service.sqlite.file_path}</dd>
-                          </div>
-                        ) : null}
-                      </dl>
-                      <button
-                        type="button"
-                        onClick={() => void onOpenRepositoryWorkspace(service.id)}
-                        disabled={openingRepositoryId === service.id}
-                      >
-                        {openingRepositoryId === service.id
-                          ? "Opening Workspace..."
-                          : "Open Workspace"}
-                      </button>
-                    </article>
-                  ))}
+                <div style={{ display: 'flex', gap: '12px', alignItems: 'center', marginTop: '16px' }}>
+                  <select 
+                    value={activeRepositoryId || ""} 
+                    onChange={(e) => setActiveRepositoryId(e.target.value)}
+                    style={{ flex: 1, padding: '8px', borderRadius: '4px', border: '1px solid #ccc' }}
+                  >
+                    <option value="" disabled>Select a workspace...</option>
+                    {repositoryServices.map((service) => (
+                      <option key={service.id} value={service.id}>
+                        {service.name} ({service.provider})
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    onClick={() => {
+                       if (activeRepositoryId) {
+                         void onOpenRepositoryWorkspace(activeRepositoryId)
+                       }
+                    }}
+                    disabled={!activeRepositoryId || openingRepositoryId === activeRepositoryId}
+                  >
+                    {openingRepositoryId === activeRepositoryId
+                      ? "Opening..."
+                      : "Open Workspace"}
+                  </button>
                 </div>
               )}
             </div>
+            {repositoryConnected !== null ? (
+              <p className={repositoryConnected ? "status-success" : "status-error"} style={{ marginTop: '16px' }}>
+                {repositoryMessage}
+              </p>
+            ) : null}
           </article>
         ) : null}
 
