@@ -1,0 +1,15 @@
+[project]
+name = "noruj-flow-backend"
+version = "0.1.0"
+description = "Noruj-Flow backend onboarding service"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115.0,<1.0.0",
+  "uvicorn>=0.30.0,<1.0.0",
+  "pydantic>=2.8.0,<3.0.0",
+  "psycopg[binary]>=3.2.0,<4.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"

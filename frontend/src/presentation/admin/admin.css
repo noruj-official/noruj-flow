@@ -1,0 +1,484 @@
+.admin-shell {
+  min-height: 100%;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 980px);
+  gap: 20px;
+}
+
+.admin-card {
+  background: #ffffff;
+  border: 1px solid #dbe3ef;
+  border-radius: 14px;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+
+.admin-card h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.admin-form {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: #334155;
+}
+
+.admin-form input,
+.admin-form select,
+.admin-form textarea {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-family: inherit;
+  background: #ffffff;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.admin-form input:focus,
+.admin-form select:focus,
+.admin-form textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.admin-form textarea {
+  resize: vertical;
+  min-height: 88px;
+  font-family: ui-monospace, sfmono-regular, menlo, monaco, consolas, "Liberation Mono", "Courier New",
+    monospace;
+}
+
+.admin-form button,
+.admin-list button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #0f766e;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.admin-form button:hover,
+.admin-list button:hover {
+  background: #0c5f58;
+  transform: translateY(-1px);
+}
+
+.admin-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondary-action {
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 600;
+  padding: 9px 12px;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.secondary-action:hover {
+  border-color: #64748b;
+  background: #f8fafc;
+}
+
+.secondary-action:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.checkbox-field {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.admin-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.admin-list button {
+  background: #334155;
+  font-size: 12px;
+}
+
+.admin-session-list {
+  display: grid;
+  gap: 10px;
+  max-height: min(56vh, 520px);
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.repository-services {
+  display: grid;
+  gap: 12px;
+}
+
+.repository-services-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.repository-services-header h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.repository-empty {
+  margin: 0;
+  color: #475569;
+  font-size: 13px;
+}
+
+.repository-service-list {
+  display: grid;
+  gap: 10px;
+}
+
+.repository-service-item {
+  border: 1px solid #dbe3ef;
+  border-radius: 12px;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+  background: #f8fafc;
+}
+
+.repository-service-item button {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 12px;
+  background: #0f766e;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.repository-service-item button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.repository-service-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.repository-service-top p {
+  margin: 4px 0 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.repository-tag {
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #0f172a;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.repository-tag-active {
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.repository-details {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.repository-details div {
+  display: grid;
+  grid-template-columns: minmax(90px, 120px) minmax(0, 1fr);
+  gap: 8px;
+  font-size: 12px;
+}
+
+.repository-details dt {
+  color: #64748b;
+}
+
+.repository-details dd {
+  margin: 0;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+.session-item {
+  border: 1px solid #dbe3ef;
+  border-radius: 10px;
+  padding: 10px;
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+  background: #ffffff;
+}
+
+.session-item pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: #f8fafc;
+  padding: 10px;
+  border-radius: 6px;
+  max-height: 200px;
+  overflow: auto;
+}
+
+.mapping-canvas-panel {
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  padding: 14px;
+  background: #f8fbff;
+  display: grid;
+  gap: 12px;
+}
+
+.mapping-canvas-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mapping-canvas-toolbar h3,
+.mapping-links-card h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.pipeline-canvas {
+  display: grid;
+  gap: 12px;
+}
+
+.pipeline-node {
+  display: grid;
+  gap: 4px;
+  border-radius: 10px;
+  padding: 11px;
+  border: 1px solid #bfdbfe;
+  background: #ffffff;
+  text-align: left;
+}
+
+.pipeline-node span {
+  color: #475569;
+  font-size: 12px;
+}
+
+.pipeline-node-source {
+  border-color: #86efac;
+  background: #f0fdf4;
+}
+
+.pipeline-node-target {
+  border-color: #f9a8d4;
+  background: #fdf2f8;
+}
+
+.pipeline-node-transformation {
+  width: 100%;
+  cursor: grab;
+}
+
+.pipeline-transformation-row {
+  display: grid;
+  gap: 9px;
+}
+
+.pipeline-drop-slot {
+  border: 1px dashed #94a3b8;
+  border-radius: 8px;
+  padding: 9px;
+  text-align: center;
+  color: #475569;
+  font-size: 12px;
+  background: #f8fafc;
+}
+
+.pipeline-remove {
+  justify-self: flex-start;
+}
+
+.mapping-links-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  background: #ffffff;
+}
+
+.mapping-links-card ul,
+.mapping-validation-errors ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+
+.mapping-validation-errors {
+  border: 1px solid #fecaca;
+  background: #fff1f2;
+  border-radius: 12px;
+  padding: 12px;
+  color: #991b1b;
+  font-size: 13px;
+}
+
+.status-success {
+  color: #166534;
+  margin-top: 12px;
+}
+
+.status-error {
+  color: #991b1b;
+  margin-top: 12px;
+}
+
+@media (max-width: 1024px) {
+  .admin-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 760px) {
+  .admin-card {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .repository-details div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .admin-form button,
+  .secondary-action,
+  .repository-service-item button {
+    width: 100%;
+  }
+
+  .pipeline-remove {
+    justify-self: stretch;
+  }
+}
+
+@media (max-width: 560px) {
+  .admin-list {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .mapping-canvas-toolbar h3,
+  .mapping-links-card h3 {
+    font-size: 13px;
+  }
+}
+
+/* Custom Canvas Nodes */
+.canvas-container {
+  height: 400px;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0f172a;
+}
+
+.canvas-node {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  min-width: 150px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  color: #f8fafc;
+}
+
+.canvas-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.canvas-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.canvas-node-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.canvas-node-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.canvas-node-title strong {
+  font-size: 14px;
+}
+.canvas-node-title span {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.canvas-node-source .canvas-node-icon { color: #86efac; }
+.canvas-node-target .canvas-node-icon { color: #93c5fd; }
+.canvas-node-transformation .canvas-node-icon { color: #d8b4fe; }
+
+.canvas-node-start .canvas-node-icon { color: #86efac; }
+.canvas-node-end .canvas-node-icon { color: #fca5a5; }
+.canvas-node-task .canvas-node-icon { color: #d8b4fe; }

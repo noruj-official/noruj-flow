@@ -1,0 +1,12 @@
+{
+  "name": "noruj-flow",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev:backend": "node ./scripts/dev-backend.mjs",
+    "dev:frontend": "node ./scripts/dev-frontend.mjs",
+    "dev": "node ./scripts/dev-all.mjs",
+    "lint": "npm --prefix frontend run lint",
+    "typecheck": "npm --prefix frontend run typecheck"
+  }
+}

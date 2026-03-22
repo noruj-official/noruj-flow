@@ -1,0 +1,72 @@
+### Node / Vite
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+.yarn/
+.pnpm-store/
+.vite/
+dist/
+build/
+
+### TypeScript
+*.tsbuildinfo
+
+### Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+*.egg-info/
+*.egg
+*.whl
+pip-wheel-metadata/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+coverage/
+htmlcov/
+
+### Virtual environments
+.venv/
+venv/
+env/
+.env/
+
+### Environment / secrets
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.crt
+
+### Local runtime data
+tmp/
+backend/tmp/
+*.db
+*.sqlite
+*.sqlite3
+config.xml
+
+### IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+### Trae / local tooling
+.trae/

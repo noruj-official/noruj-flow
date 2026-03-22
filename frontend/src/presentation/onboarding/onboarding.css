@@ -1,0 +1,78 @@
+.onboarding-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #f2f6ff;
+  padding: 24px;
+}
+
+.onboarding-card {
+  width: min(560px, 100%);
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+  padding: 24px;
+}
+
+.onboarding-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.admin-form {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 16px;
+}
+
+.admin-form h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.admin-form p {
+  margin: 0;
+  color: #475569;
+  font-size: 14px;
+}
+
+.onboarding-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: #334155;
+}
+
+.onboarding-form input,
+.onboarding-form select {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.onboarding-form button {
+  margin-top: 8px;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #ffffff;
+  background: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.onboarding-form button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.status-success {
+  color: #166534;
+  margin-top: 16px;
+}
+
+.status-error {
+  color: #991b1b;
+  margin-top: 16px;
+}
